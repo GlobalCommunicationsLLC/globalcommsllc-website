@@ -70,10 +70,11 @@
 <script>{
 const b=document.getElementById('mb'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-for(const f of document.querySelectorAll('form.f')){f.addEventListener('submit',async e=>{e.preventDefault();const out=f.querySelector('.result');
-let ok=false;try{const r=await fetch('/api/'+f.dataset.kind,{method:'POST',body:new FormData(f)});ok=r.ok}catch(x){}
-out.innerHTML=ok?'<div class="ok">Thanks! Your request was sent. A member of our team will reach out soon.</div>':'<div class="ok" style="background:#fff4e0;color:#6b4300">We couldn\'t send this from here. Please email info@globalcommsllc.com or call your nearest store.</div>';
-if(ok)f.reset();})}
+for(const f of document.querySelectorAll('form.f')){f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+const subj='Website message: '+(d.get('topic')||'General')+' ('+d.get('first')+' '+d.get('last')+')';
+const body='Name: '+d.get('first')+' '+d.get('last')+'\nEmail: '+d.get('email')+'\nPhone: '+(d.get('phone')||'')+'\nTopic: '+(d.get('topic')||'')+'\n\n'+(d.get('message')||'');
+location.href='mailto:info@globalcommsllc.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+f.querySelector('.result').innerHTML='<div class="ok">Your email app should open with your message ready to send. If it doesn\'t, email us at info@globalcommsllc.com.</div>';})}
 const pk=document.querySelectorAll('.pick'),pd=document.getElementById('picked');
 for(const p of pk){p.addEventListener('click',()=>{for(const q of pk)q.setAttribute('aria-pressed',q===p);const n=p.dataset.store;
 pd.innerHTML='<b></b> · <span></span><br>Great choice. When the application asks for your preferred location, choose <b></b>.';const bs=pd.querySelectorAll('b');bs[0].textContent=n;bs[1].textContent=n;pd.querySelector('span').textContent=p.dataset.addr;
