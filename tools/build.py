@@ -243,12 +243,13 @@ steps_html = "".join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
 faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
 car = f'''<style>
 .job ul{{margin:8px 0 0;padding-left:20px;color:var(--mut)}}.job li{{margin:4px 0}}.tag{{font-size:13px;font-weight:700;color:var(--blue-d)}}
-.ladder{{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}}
-.ladder::before{{content:"";position:absolute;top:28px;left:10%;right:10%;height:4px;background:linear-gradient(90deg,var(--blue),var(--deep));border-radius:2px}}
+.ladder{{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}}
+.ladder::before{{content:"";position:absolute;top:28px;left:12.5%;right:12.5%;height:4px;background:linear-gradient(90deg,var(--blue),var(--deep));border-radius:2px}}
 .ladder li{{position:relative;text-align:center}}
 .ladder i{{position:relative;z-index:1;display:grid;place-items:center;margin:0 auto 14px;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:15px;box-shadow:0 0 0 6px var(--cream)}}
 .ladder li:nth-child(n+4) i{{background:var(--deep)}}.ladder li:last-child i{{font-size:14px}}
 @media(max-width:820px){{.ladder{{grid-template-columns:1fr;gap:22px}}.ladder::before{{top:20px;bottom:auto;height:calc(100% - 100px);left:28px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,var(--blue),var(--deep))}}.ladder li{{text-align:left;padding-left:80px;min-height:60px}}.ladder i{{position:absolute;left:0;top:0;margin:0}}}}
+.corp{{margin:30px 0 0;padding:16px 20px;background:#fff;border-left:4px solid var(--deep);border-radius:8px;max-width:760px}}
 .ladder b,.steps b{{display:block;font-size:17px;margin-bottom:4px}}.ladder span,.steps span{{color:var(--mut)}}
 .perks{{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:30px}}.perks div{{border-top:3px solid var(--blue);padding-top:14px}}.perks h3{{font-family:"Open Sans",sans-serif;font-size:18px;margin-bottom:6px}}.perks p{{color:var(--mut);margin:0}}
 .dark .perks p{{color:#c7d6de}}
@@ -264,6 +265,7 @@ details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weigh
 <section class="band cream" id="path"><div class="wrap">
 <h2>Advancement opportunities</h2><p class="lead">Your growth doesn't depend on who you know. You know what the next step is, what it takes to get there, and who's coaching you along the way.</p>
 <ol class="ladder">{ladder_html}</ol>
+<p class="corp"><b>Corporate careers, too.</b> Beyond the stores, our corporate office has roles in sales operations, training, recruiting and administration, and we look to our own people first when they open.</p>
 <div class="perks">
 <div><h3>Coaching from day one</h3><p>Your store manager and district leadership work with you on the sales floor, not just in a training room.</p></div>
 <div><h3>Promotion from within</h3><p>As we open new locations, leadership roles go to people who already know our stores, our customers and our way of doing things.</p></div>

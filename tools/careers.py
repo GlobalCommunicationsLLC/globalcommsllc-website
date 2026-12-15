@@ -28,7 +28,6 @@ LADDER = [
     ("ASM", "Assistant Store Manager", "Lead shifts, open and close the store, and coach consultants while you keep selling."),
     ("RSM", "Retail Store Manager", "Run your own full-service AT&T store: your team, your customers and your results."),
     ("DM", "District Manager", "Lead multiple stores and develop the next group of store managers."),
-    ("Corp", "Corporate leadership", "Help run the company from our corporate office in sales operations, training, recruiting and more."),
 ]
 
 STEPS = [
