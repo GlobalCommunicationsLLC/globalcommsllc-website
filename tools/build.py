@@ -150,12 +150,12 @@ home = f'''
 </style>
 <section class="hero"><div class="txt">
 <span class="chip">Now hiring · Se habla español</span>
-<h1 style="margin-top:16px">Grow your career with Houston's 2026 Retailer of the Year</h1>
+<h1 style="margin-top:16px">Grow your career with Houston's 2026 AT&amp;T Authorized Retailer of the Year</h1>
 <p>Nine AT&amp;T stores, a team that treats you like family, and a clear path from your first sale to running a store.</p>
 <div class="acts"><a class="btn" href="apply-now.html#openings">See open roles</a><a class="btn ghost" href="apply-now.html#path">How you grow here</a></div>
 </div><img src="img/hero.webp" alt="Global Communications AT&amp;T store on N Shepherd Dr in the Heights" width="1600" height="1200"></section>
 <section class="award"><div class="wrap">
-<div class="big">Named AT&amp;T's 2026 Retailer of the Year in the Houston market</div>
+<div class="big">Named AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market</div>
 <div><b>9</b><span>stores across greater Houston</span></div>
 <div><b>50+</b><span>years of combined AT&amp;T leadership experience</span></div>
 <div><b>{AVG:.1f}★</b><span>average Google rating from {TOTAL_REVIEWS:,} reviews</span></div>
@@ -182,14 +182,14 @@ home = f'''
 <p class="meta">Shopping for AT&amp;T service? Visit any of our stores, open Mon–Sat 10am–8pm. <a href="services.html">See what we offer</a>.</p>
 </div></section>
 {contact_form()}'''
-page("index.html", "Global Communications | Careers at Houston's 2026 AT&T Retailer of the Year",
-     "Global Communications, AT&T's 2026 Retailer of the Year in the Houston market, is hiring bilingual sales consultants and store leaders across 9 Houston-area stores.", home, "index.html")
+page("index.html", "Global Communications | Careers at Houston's 2026 AT&T Authorized Retailer of the Year",
+     "Global Communications, AT&T's 2026 Authorized Retailer of the Year in the Houston market, is hiring bilingual sales consultants and store leaders across 9 Houston-area stores.", home, "index.html")
 
 # ---------- about ----------
 about = phero("Our story", "Building a strong AT&amp;T partnership in South Texas.") + f'''
 <section class="band"><div class="wrap" style="display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center">
 <div class="prose"><p>Global Communications was founded on January 1, 2024, with the acquisition of three locations from another Authorized Retailer. From day one, our senior leadership team has brought more than 50 years of combined experience managing and running AT&amp;T businesses, setting a strong foundation for sustainable growth.</p>
-<p>Through our commitment to living our mission and upholding our core values every day, we quickly became one of AT&amp;T's top-performing partners in the South Texas (STX) market. In 2025 we expanded our footprint with two more locations, and in 2026 we opened in the Heights and acquired three more stores. Today we serve customers from nine locations across greater Houston, and in 2026 we were named AT&amp;T's Retailer of the Year in the Houston market.</p>
+<p>Through our commitment to living our mission and upholding our core values every day, we quickly became one of AT&amp;T's top-performing partners in the South Texas (STX) market. In 2025 we expanded our footprint with two more locations, and in 2026 we opened in the Heights and acquired three more stores. Today we serve customers from nine locations across greater Houston, and in 2026 we were named AT&amp;T's Authorized Retailer of the Year in the Houston market.</p>
 <p>We remain focused on growing responsibly while putting our people, our customers and our values at the center of everything we do.</p></div>
 <img src="img/hero.webp" alt="Global Communications AT&amp;T store on N Shepherd Dr in the Heights" style="border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%">
 </div></section>
@@ -256,7 +256,7 @@ car = f'''<style>
 details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weight:700;cursor:pointer;font-size:17px}}details p{{margin:10px 0 0;color:var(--mut)}}
 </style>
 <section class="phero"><div class="wrap"><h1>Build a career, not just a job</h1>
-<p class="lead">We're AT&amp;T's 2026 Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new leaders. We grow our own people into those roles and welcome experienced newcomers too, so wherever you're starting from, there's room to move up.</p>
+<p class="lead">We're AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new leaders. We grow our own people into those roles and welcome experienced newcomers too, so wherever you're starting from, there's room to move up.</p>
 <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#openings">See open roles</a><a class="btn ghost" href="#path">How you grow here</a></p>
 <p class="meta" style="color:#9fb3bd;margin-top:16px">Se habla español. Todas las posiciones requieren inglés y español.</p></div></section>
 
@@ -294,7 +294,7 @@ details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weigh
 <section class="band"><div class="wrap" style="max-width:860px">
 <h2>Questions</h2>{faq_html}
 <p style="margin-top:30px">{job_btn(JOBS[0][3], "Apply for Retail Sales Consultant")}</p></div></section>'''
-page("apply-now.html", "Careers | Global Communications", "Grow your career with Global Communications, AT&T's 2026 Retailer of the Year in Houston. Hiring bilingual Retail Sales Consultants, Assistant Store Managers and Store Managers.", car, "apply-now.html")
+page("apply-now.html", "Careers | Global Communications", "Grow your career with Global Communications, AT&T's 2026 Authorized Retailer of the Year in Houston. Hiring bilingual Retail Sales Consultants, Assistant Store Managers and Store Managers.", car, "apply-now.html")
 
 # ---------- legal ----------
 legal = phero("Legal notice &amp; privacy", "") + f'''<section class="band"><div class="wrap prose">
