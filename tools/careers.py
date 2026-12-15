@@ -33,7 +33,7 @@ LADDER = [
 STEPS = [
     ("Apply online", "Fill out the short application on Gusto. It takes a few minutes, and you choose the store you'd like to work at."),
     ("Video interview", "A first interview over Microsoft Teams, Monday to Friday between 9am and 6pm."),
-    ("Meet in person", "A final interview with our district manager."),
+    ("Meet in person", "A final interview with the hiring manager at the store."),
     ("Your offer", "You receive and sign your offer letter online through Gusto."),
 ]
 
