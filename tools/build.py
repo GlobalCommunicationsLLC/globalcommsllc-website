@@ -13,6 +13,38 @@ JOB = "https://jobs.gusto.com/postings/global-communications-llc-retail-sales-co
 NAV = [("index.html", "Home"), ("apply-now.html", "Careers"), ("about-us.html", "About"),
        ("events.html", "News & recognition"), ("locations.html", "Stores"), ("contact-us.html", "Contact")]
 
+
+NAME = "Global Communications"
+TAG = "AT&amp;T Authorized Retailer"
+def _brand_text(t):
+    out=[];i=0
+    while True:
+        j=t.find(NAME,i)
+        if j<0: out.append(t[i:]); break
+        k=j+len(NAME); out.append(t[i:k]); rest=t[k:]
+        if re.match(r"\s*(LLC|,? an? AT&amp;T Authorized|,? AT&amp;T Authorized|\(AT&amp;T Authorized|· AT&amp;T)", rest) or re.match(r"\s*$", rest) and not t.strip()!=NAME:
+            i=k; continue
+        before=t[max(0,j-6):j].lower()
+        if rest.startswith(" ,"):
+            rest=rest[1:]; t=t[:k]+rest
+        if re.search(r"\b(the|our|a|any|every)\s$", before) or re.match(r"\s+(team|family|families|locations?|stores?|experience|way|culture|employees?)\b", rest):
+            out.append(f" ({TAG})")
+        elif rest[:1] in (",",".",";",":","!","?",")","") or rest.startswith("—") or rest.startswith(" —"):
+            out.append(f", an {TAG}")
+        else:
+            out.append(f", an {TAG},")
+        i=k
+    return "".join(out)
+
+def brand(html_doc):
+    head_end=html_doc.find("<body>")
+    head,body=html_doc[:head_end],html_doc[head_end:]
+    parts=re.split(r"(<script.*?</script>|<style.*?</style>|<[^>]+>)", body, flags=re.S)
+    for n,p in enumerate(parts):
+        if p and not p.startswith("<"):
+            parts[n]=_brand_text(p)
+    return head+"".join(parts)
+
 def maps(addr):
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(addr)
 
@@ -23,7 +55,7 @@ def page(path, title, desc, body, active=None):
     stores_f = "".join(f'<li><a href="{r}locations.html#{s[0].lower().replace(" ", "-")}">{s[0]}</a></li>' for s in STORES)
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)}</title>
+<title>{E(title.replace("| Global Communications", "| Global Communications, AT&T Authorized Retailer") if "Authorized" not in title else title)}</title>
 <meta name="claude:search" content="Website for Global Communications, an AT&amp;T Authorized Retailer with nine stores around Houston. Visitors browse fiber, wireless and small business services, find store addresses and hours, meet the team, read community event news, apply for jobs and send a message. Clean white and AT&amp;T-blue business site with store photos.">
 <meta name="description" content="{E(desc)}">
 <link rel="icon" href="{r}img/logo_png.png">
@@ -33,7 +65,7 @@ def page(path, title, desc, body, active=None):
 </head><body>
 <div class="top">Now hiring bilingual sales consultants and store leaders.<a href="{r}apply-now.html#openings">See open roles</a></div>
 <header class="site"><div class="wrap">
-<a class="logo" href="{r}index.html" aria-label="Global Communications home"><img src="{r}img/logo.webp" alt="Global Communications" width="150" height="52"></a>
+<a class="logo" href="{r}index.html" aria-label="Global Communications, AT&amp;T Authorized Retailer, home"><img src="{r}img/logo.webp" alt="Global Communications" width="150" height="52"><span class="logo-tag">AT&amp;T Authorized Retailer</span></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="mb">☰</button>
 <nav class="main" id="nav">{nav}</nav>
 <a class="btn" href="{r}apply-now.html#openings">Apply now</a>
@@ -69,6 +101,7 @@ s.querySelector('.prev').addEventListener('click',()=>t.scrollBy({{left:-t.clien
 s.querySelector('.next').addEventListener('click',()=>t.scrollBy({{left:t.clientWidth*.9,behavior:'smooth'}}));}}
 }}</script>
 </body></html>'''
+    doc = brand(doc)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(doc)
