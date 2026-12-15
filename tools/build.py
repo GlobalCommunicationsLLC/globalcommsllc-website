@@ -233,18 +233,66 @@ appt = phero("Book a free in-home visit", "Fiber may now be available in your ne
 page("schedule-appointment.html", "Book an in-home appointment | Global Communications", "Book a free, no-obligation in-home AT&T Fiber consultation with Global Communications.", appt)
 
 # ---------- careers ----------
-car = f'''<section class="phero"><div class="wrap"><h1>Join our team</h1><p class="lead">Global Communications is a fast-growing, high-performing AT&amp;T Authorized Retailer, opening new locations every year. Now hiring bilingual Retail Sales Consultants at all nine stores.</p><p style="margin-top:22px"><a class="btn" href="{JOB}">Apply now</a></p></div></section>
-<section class="band"><div class="wrap" style="display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-<div class="prose"><h2>Retail Sales Consultant</h2><p class="meta">Full time · Houston, Pasadena, Bellaire and Katy</p>
-<p>The Retail Sales Consultant is the heart and soul of our business, helping customers choose the right AT&amp;T products and services during their visit. Our stores are full-service AT&amp;T stores and operate no differently than an AT&amp;T company-owned store.</p>
-<h3>What you'll do</h3><ul><li>Greet and assist customers in a friendly, professional way</li><li>Educate customers on AT&amp;T products and services</li><li>Recommend solutions based on each customer's needs</li><li>Process sales accurately and efficiently</li><li>Meet and exceed sales goals</li><li>Keep the store clean and organized</li><li>Stay current on products and industry trends</li></ul>
-<h3>What we're looking for</h3><ul><li>Bilingual in English and Spanish (required)</li><li>Retail sales experience preferred</li><li>A passion for technology and people</li></ul>
-<p><a class="btn" href="{JOB}">Apply now</a></p></div>
-<div><div class="card" style="background:var(--cream)"><div class="body"><h3>Why our team loves it here</h3>
-<p>Hourly pay plus monthly commissions, with no cap on earnings.</p><p>Health and wellness benefits, 401(k), paid time off and 50% off AT&amp;T wireless service.</p><p>Personal and professional development you won't find anywhere else, with leaders who coach and promote from within.</p>
+from careers import JOBS, LADDER, STEPS, FAQ
+def job_btn(url, label="Apply now"):
+    return f'<a class="btn" href="{url}">{label}</a>' if url else '<span class="btn" style="background:#c9d3d9;color:var(--deep);cursor:default">Opening soon</span>'
+jobs_html = "".join(f'''<article class="card job" id="{k}"><div class="body"><span class="tag">{abbr} · Full time · All 9 stores</span><h3>{t}</h3><p>{blurb}</p>
+<ul>{"".join(f"<li>{x}</li>" for x in duties)}</ul><div style="margin-top:auto;padding-top:14px">{job_btn(url)}</div></div></article>''' for k, t, abbr, url, blurb, duties in JOBS)
+ladder_html = "".join(f'<li><i>{ab}</i><b>{t}</b><span>{d}</span></li>' for ab, t, d in LADDER)
+steps_html = "".join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
+faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+car = f'''<style>
+.job ul{{margin:8px 0 0;padding-left:20px;color:var(--mut)}}.job li{{margin:4px 0}}.tag{{font-size:13px;font-weight:700;color:var(--blue-d)}}
+.ladder{{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}}
+.ladder::before{{content:"";position:absolute;top:28px;left:10%;right:10%;height:4px;background:linear-gradient(90deg,var(--blue),var(--deep));border-radius:2px}}
+.ladder li{{position:relative;text-align:center}}
+.ladder i{{position:relative;z-index:1;display:grid;place-items:center;margin:0 auto 14px;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:15px;box-shadow:0 0 0 6px var(--cream)}}
+.ladder li:nth-child(n+4) i{{background:var(--deep)}}.ladder li:last-child i{{font-size:14px}}
+@media(max-width:820px){{.ladder{{grid-template-columns:1fr;gap:22px}}.ladder::before{{top:20px;bottom:auto;height:calc(100% - 100px);left:28px;right:auto;width:4px;height:auto;background:linear-gradient(180deg,var(--blue),var(--deep))}}.ladder li{{text-align:left;padding-left:80px;min-height:60px}}.ladder i{{position:absolute;left:0;top:0;margin:0}}}}
+.ladder b,.steps b{{display:block;font-size:17px;margin-bottom:4px}}.ladder span,.steps span{{color:var(--mut)}}
+.perks{{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:30px}}.perks div{{border-top:3px solid var(--blue);padding-top:14px}}.perks h3{{font-family:"Open Sans",sans-serif;font-size:18px;margin-bottom:6px}}.perks p{{color:var(--mut);margin:0}}
+.dark .perks p{{color:#c7d6de}}
+.steps{{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}}
+.steps li{{counter-increment:s;padding-left:46px;position:relative}}.steps li::before{{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--blue-d)}}
+details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weight:700;cursor:pointer;font-size:17px}}details p{{margin:10px 0 0;color:var(--mut)}}
+</style>
+<section class="phero"><div class="wrap"><h1>Build a career, not just a job</h1>
+<p class="lead">We're AT&amp;T's 2026 Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new managers, and we'd rather promote our own people than hire from outside.</p>
+<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#openings">See open roles</a><a class="btn ghost" href="#path">How you grow here</a></p>
+<p class="meta" style="color:#9fb3bd;margin-top:16px">Se habla español. Todas las posiciones requieren inglés y español.</p></div></section>
 
-</div></div></div></div></section>'''
-page("apply-now.html", "Careers | Global Communications", "Join Global Communications. We're hiring bilingual Retail Sales Consultants across Houston.", car, "apply-now.html")
+<section class="band cream" id="path"><div class="wrap">
+<h2>Advancement opportunities</h2><p class="lead">Your growth doesn't depend on who you know. You know what the next step is, what it takes to get there, and who's coaching you along the way.</p>
+<ol class="ladder">{ladder_html}</ol>
+<div class="perks">
+<div><h3>Coaching from day one</h3><p>Your store manager and district leadership work with you on the sales floor, not just in a training room.</p></div>
+<div><h3>Promotion from within</h3><p>As we open new locations, leadership roles go to people who already know our stores, our customers and our way of doing things.</p></div>
+<div><h3>Learn the business</h3><p>Move from selling to coaching to running a store, with goals and results you can see every month.</p></div>
+</div></div></section>
+
+<section class="band dark"><div class="wrap">
+<h2>What you get</h2><p class="lead">Pay that rewards effort, benefits that matter, and a team that has your back.</p>
+<div class="perks">
+<div><h3>Uncapped commission</h3><p>Hourly pay plus monthly commission, with no limit on what you can earn.</p></div>
+<div><h3>Health benefits</h3><p>Health and wellness benefits, starting after 60 days.</p></div>
+<div><h3>401(k)</h3><p>Save for the future with a company 401(k) plan.</p></div>
+<div><h3>Paid time off</h3><p>40 hours of paid time off a year, available after your first 90 days.</p></div>
+<div><h3>50% off AT&amp;T wireless</h3><p>Half off your own AT&amp;T wireless service.</p></div>
+<div><h3>Full-time, steady hours</h3><p>Full-time roles at stores open Monday to Saturday 10am–8pm, with Sunday hours that vary by store.</p></div>
+</div></div></section>
+
+<section class="band" id="openings"><div class="wrap">
+<h2>Open roles</h2><p class="lead">Every role is open at all nine stores in Houston, Katy, Bellaire and Pasadena. Choose your preferred store when you apply.</p>
+<div class="grid" style="margin-top:28px">{jobs_html}</div></div></section>
+
+<section class="band cream"><div class="wrap">
+<h2>How hiring works</h2><p class="lead">A simple process, and we keep you updated at every step.</p>
+<ol class="steps">{steps_html}</ol></div></section>
+
+<section class="band"><div class="wrap" style="max-width:860px">
+<h2>Questions</h2>{faq_html}
+<p style="margin-top:30px">{job_btn(JOBS[0][3], "Apply for Retail Sales Consultant")}</p></div></section>'''
+page("apply-now.html", "Careers | Global Communications", "Grow your career with Global Communications, AT&T's 2026 Retailer of the Year in Houston. Hiring bilingual Retail Sales Consultants, Assistant Store Managers and Store Managers.", car, "apply-now.html")
 
 # ---------- legal ----------
 legal = phero("Legal notice &amp; privacy", "") + f'''<section class="band"><div class="wrap prose">
