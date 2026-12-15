@@ -10,9 +10,8 @@ FB = "https://www.facebook.com/61555144528705"
 LI = "https://www.linkedin.com/company/global-communications-texas"
 JOB = "https://jobs.gusto.com/postings/global-communications-llc-retail-sales-consultant-2200543f-e471-4b0a-8c35-c92660a2bf27"
 
-NAV = [("index.html", "Home"), ("about-us.html", "About"), ("services.html", "Services"),
-       ("locations.html", "Stores"), ("events.html", "News & events"),
-       ("apply-now.html", "Careers"), ("contact-us.html", "Contact")]
+NAV = [("index.html", "Home"), ("apply-now.html", "Careers"), ("about-us.html", "About"),
+       ("events.html", "News & recognition"), ("locations.html", "Stores"), ("contact-us.html", "Contact")]
 
 def maps(addr):
     return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(addr)
@@ -32,12 +31,12 @@ def page(path, title, desc, body, active=None):
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}styles.css">
 </head><body>
-<div class="top">We're growing in Houston. Join the Global Communications team.<a href="{r}apply-now.html">See openings</a></div>
+<div class="top">Now hiring bilingual sales consultants and store leaders.<a href="{r}apply-now.html#openings">See open roles</a></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="{r}index.html" aria-label="Global Communications home"><img src="{r}img/logo.webp" alt="Global Communications" width="150" height="52"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="mb">☰</button>
 <nav class="main" id="nav">{nav}</nav>
-<a class="btn" href="{r}schedule-appointment.html">Book an appointment</a>
+<a class="btn" href="{r}apply-now.html#openings">Apply now</a>
 </div></header>
 <main>
 {body}
@@ -49,7 +48,7 @@ def page(path, title, desc, body, active=None):
 <div><h4>Our stores</h4><ul>{stores_f}</ul></div>
 <div><h4>Visit</h4><ul><li>Mon–Sat 10am–8pm</li><li>Sunday hours vary by store, <a href="{r}locations.html">see each store</a></li>
 <li style="margin-top:10px"><strong style="color:#fff">Corporate office</strong></li><li>800 Wilcrest Dr, Suite 206<br>Houston, TX 77042</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="{r}about-us.html">About us</a></li><li><a href="{r}events.html">News &amp; events</a></li><li><a href="{r}apply-now.html">Careers</a></li><li><a href="{FB}">Facebook</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="{r}about-us.html">About us</a></li><li><a href="{r}apply-now.html">Careers</a></li><li><a href="{r}events.html">News &amp; recognition</a></li><li><a href="{r}services.html">Our services</a></li><li><a href="{FB}">Facebook</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2026 Global Communications LLC. AT&amp;T Authorized Retailer. AT&amp;T and FirstNet are trademarks of AT&amp;T Intellectual Property.</span><a href="{r}legal-notice.html">Legal notice &amp; privacy</a></div>
 </div></footer>
@@ -101,15 +100,13 @@ def post_card(p, r=""):
 <a class="more" href="{r}events/{p["slug"]}.html">Read more →</a></div></article>'''
 
 # ---------- shared blocks ----------
-def contact_form(kind="contact", heading="Let's connect", lead="Ready for stronger, more reliable connectivity? Tell us about your goals and our team will be in touch."):
-    extra = ""
-    if kind == "appointment":
-        extra = '<label class="full">Home address<input name="address" autocomplete="street-address" required></label><label>Best day<select name="day"><option>Weekday</option><option>Saturday</option><option>Sunday</option></select></label><label>Best time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>'
+def contact_form(heading="Get in touch", lead="Questions about working with us, one of our stores, or anything else? Send us a note and our team will get back to you."):
     return f'''<section class="band cream" id="contact"><div class="wrap" style="display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start">
-<div><h2>{heading}</h2><p class="lead">{lead}</p><p><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Store hours:</strong> {HOURS}</p><p class="meta">Se habla español. Pregúntenos en cualquier tienda.</p></div>
-<form class="f" data-kind="{kind}"><label>First name<input name="first" autocomplete="given-name" required></label><label>Last name<input name="last" autocomplete="family-name" required></label>
-<label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>{extra}
-<label class="full">How can we help?<textarea name="message"></textarea></label>
+<div><h2>{heading}</h2><p class="lead">{lead}</p><p><strong>Email:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br><strong>Store hours:</strong> {HOURS}</p><p class="meta">Se habla español.</p></div>
+<form class="f" data-kind="contact"><label>First name<input name="first" autocomplete="given-name" required></label><label>Last name<input name="last" autocomplete="family-name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label class="full">I'm reaching out about<select name="topic"><option>Careers and job openings</option><option>One of our stores</option><option>Something else</option></select></label>
+<label class="full">Message<textarea name="message"></textarea></label>
 <div class="full"><button class="btn" type="submit">Send</button></div><div class="full result" aria-live="polite"></div></form>
 </div></section>'''
 
@@ -130,13 +127,9 @@ TOTAL_REVIEWS = sum(s[6] for s in STORES)
 AVG = sum(s[5]*s[6] for s in STORES) / TOTAL_REVIEWS
 
 # ---------- home ----------
-svc_cards = "".join(f'''<article class="card"><img src="img/svc_{k}.webp" alt="" width="560" height="400" loading="lazy"><div class="body"><h3>{t}</h3><p>{short}</p>
-<a class="more" href="services.html#{k}">{cta} →</a></div></article>''' for k, t, cta, short, _ in SERVICES)
+from careers import JOBS, LADDER, STEPS, FAQ, PERKS
 reviews = "".join(f'<figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{E(q)}”</blockquote><figcaption>{E(n)}</figcaption></figure>' for n, q in REVIEWS)
-why = [("Built on experience and trust", "Our leadership team brings over 50 years of combined AT&T business experience, so you get knowledgeable guidance and reliable solutions."),
-       ("People-first, always", "We treat our customers and employees like family. Every interaction is rooted in respect, transparency, and doing what's right."),
-       ("Community-driven", "We don't just operate in communities, we invest in them, through local partnerships, on-site events and real relationships."),
-       ("Solutions that fit your life", "From fiber internet to mobile and business solutions, we learn your needs first, then deliver technology that fits how you live and work.")]
+home_ladder = "".join(f'<li><i>{ab}</i><b>{t}</b><span>{d}</span></li>' for ab, t, d in LADDER)
 home = f'''
 <style>
 .hero{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--deep);color:#fff;min-height:min(74vh,600px)}}
@@ -155,10 +148,10 @@ home = f'''
 .storechips{{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}}.storechips a{{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}}.storechips a:hover{{border-color:var(--blue);color:var(--blue-d)}}
 </style>
 <section class="hero"><div class="txt">
-<span class="chip">AT&amp;T Authorized Retailer · Hablamos español</span>
-<h1 style="margin-top:16px">Houston's premier AT&amp;T retailer</h1>
-<p>Fiber internet, wireless and small business service from a local team that treats you like family, at nine stores across greater Houston.</p>
-<div class="acts"><a class="btn" href="locations.html">Find a store near you</a><a class="btn ghost" href="schedule-appointment.html">Book a free in-home fiber visit</a></div>
+<span class="chip">Now hiring · Se habla español</span>
+<h1 style="margin-top:16px">Grow your career with Houston's 2026 Retailer of the Year</h1>
+<p>Nine AT&amp;T stores, a team that treats you like family, and a clear path from your first sale to running a store.</p>
+<div class="acts"><a class="btn" href="apply-now.html#openings">See open roles</a><a class="btn ghost" href="apply-now.html#path">How you grow here</a></div>
 </div><img src="img/hero.webp" alt="Global Communications AT&amp;T store on N Shepherd Dr in the Heights" width="1600" height="1200"></section>
 <section class="award"><div class="wrap">
 <div class="big">Named AT&amp;T's 2026 Retailer of the Year in the Houston market</div>
@@ -166,27 +159,30 @@ home = f'''
 <div><b>50+</b><span>years of combined AT&amp;T leadership experience</span></div>
 <div><b>{AVG:.1f}★</b><span>average Google rating from {TOTAL_REVIEWS:,} reviews</span></div>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="head-row"><div><h2>Elevate every connection</h2><p class="lead" style="margin:0">From cutting-edge AT&amp;T Wireless to super fast fiber, we offer services tailored to your home and your business.</p></div><a class="btn ghost" style="color:var(--blue-d)" href="services.html">All services</a></div>
-<div class="grid">{svc_cards}</div></div></section>
 <section class="band cream"><div class="wrap">
-<h2>Why choose Global Communications</h2><p class="lead">Global Communications is dedicated to being AT&amp;T's best partner by putting people first and delivering extraordinary, values-driven results for our employees, our customers and our partners.</p>
-<div class="why" style="margin-top:34px">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in why)}</div></div></section>
-<section class="band dark"><div class="wrap slider">
-<h2>What our customers say</h2><p class="lead">Real reviews from customers at our Houston stores.</p>
+<div class="head-row"><div><h2>Your path to the top</h2><p class="lead" style="margin:0">Start on the sales floor and move up into leadership as we open new stores.</p></div><a class="btn ghost" style="color:var(--blue-d)" href="apply-now.html#path">Learn more</a></div>
+<ol class="ladder">{home_ladder}</ol>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="head-row"><div><h2>Recognition</h2><p class="lead" style="margin:0">Top stores, community events and the people who make them happen.</p></div><a class="btn ghost" style="color:var(--blue-d)" href="events.html">All news &amp; recognition</a></div>
+<div class="grid">{"".join(post_card(p) for p in [p for p in posts if not any(w in p["slug"] for w in ("iphone","valentines","savings","giveaway"))][:3])}</div></div></section>
+<section class="band dark"><div class="wrap">
+<h2>What you get</h2><p class="lead">Pay that rewards effort, benefits that matter, and a team that has your back.</p>
+<div class="perks">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in PERKS)}</div>
+<p style="margin-top:34px"><a class="btn white" href="apply-now.html#openings">See open roles</a></p></div></section>
+<section class="band"><div class="wrap slider rv">
+<h2>Our teams make the difference</h2><p class="lead">What customers say about the people in our stores.</p>
 <div class="track" style="margin-top:28px">{reviews}</div>
 <div class="sl-btns"><button class="prev" aria-label="Previous reviews">←</button><button class="next" aria-label="Next reviews">→</button></div>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="head-row"><h2>Latest from our stores</h2><a class="btn ghost" style="color:var(--blue-d)" href="events.html">All news &amp; events</a></div>
-<div class="grid">{"".join(post_card(p) for p in posts[:3])}</div></div></section>
-<section class="band cream" style="padding-bottom:20px"><div class="wrap">
-<h2>Visit us in person</h2><p class="lead">Nine full-service AT&amp;T stores, open Mon–Sat 10am–8pm. Sunday hours vary by store.</p>
+<section class="band cream" style="padding-bottom:56px"><div class="wrap">
+<h2>Nine stores, one near you</h2><p class="lead">Work close to home at any of our stores across Houston, Katy, Bellaire and Pasadena.</p>
 <div class="storechips">{"".join(f'<a href="locations.html#{s[0].lower().replace(" ", "-")}">{s[0]}</a>' for s in STORES)}</div>
+<p class="meta">Shopping for AT&amp;T service? Visit any of our stores, open Mon–Sat 10am–8pm. <a href="services.html">See what we offer</a>.</p>
 </div></section>
 {contact_form()}'''
-page("index.html", "Global Communications | AT&T Authorized Retailer in Houston, TX",
-     "Global Communications is an AT&T Authorized Retailer with 9 stores across greater Houston. AT&T Fiber, wireless and small business service. Hablamos español.", home, "index.html")
+page("index.html", "Global Communications | Careers at Houston's 2026 AT&T Retailer of the Year",
+     "Global Communications, AT&T's 2026 Retailer of the Year in the Houston market, is hiring bilingual sales consultants and store leaders across 9 Houston-area stores.", home, "index.html")
 
 # ---------- about ----------
 about = phero("Our story", "Building a strong AT&amp;T partnership in South Texas.") + f'''
@@ -206,16 +202,16 @@ page("about-us.html", "About us | Global Communications", "Founded in 2024, Glob
 svc = phero("Our services", "Innovation, reliability and premier customer service. From AT&amp;T Wireless to super fast fiber, your journey to seamless connectivity starts here.") + "".join(f'''
 <section class="band{' cream' if i % 2 else ''}" id="{k}"><div class="wrap" style="display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center">
 <img src="img/svc_{k}.webp" alt="" style="border-radius:var(--r);width:100%;aspect-ratio:4/3;object-fit:cover;{'order:2' if i % 2 else ''}" loading="lazy">
-<div class="prose"><h2>{t}</h2>{"".join(f"<p>{x}</p>" for x in paras)}<p><a class="btn" href="contact-us.html">{cta}</a></p></div></div></section>''' for i, (k, t, cta, short, paras) in enumerate(SERVICES)) + contact_form()
+<div class="prose"><h2>{t}</h2>{"".join(f"<p>{x}</p>" for x in paras)}<p><a class="btn" href="locations.html">Visit a store</a></p></div></div></section>''' for i, (k, t, cta, short, paras) in enumerate(SERVICES)) + contact_form()
 page("services.html", "Services | Global Communications", "AT&T Fiber, AT&T Wireless, Small Business plans and FirstNet from Global Communications in Houston.", svc, "services.html")
 
 # ---------- events ----------
-ev = phero("News &amp; events", "Community events, store news and the latest from our team.") + f'''
+ev = phero("News &amp; recognition", "Awards, top performers, community events and the latest from our stores.") + f'''
 <section class="band"><div class="wrap"><div class="grid">{"".join(post_card(p) for p in posts)}</div></div></section>'''
-page("events.html", "News & events | Global Communications", "Community events and news from Global Communications stores in Houston.", ev, "events.html")
+page("events.html", "News & recognition | Global Communications", "Awards, recognition and community events from Global Communications stores in Houston.", ev, "events.html")
 for p in posts:
     body = f'''<article class="band"><div class="wrap" style="max-width:860px">
-<p class="meta"><a href="../events.html">← All news &amp; events</a> · {fdate(p["date"])}</p><h1 style="font-size:clamp(30px,4.4vw,46px)">{E(p["title"])}</h1>
+<p class="meta"><a href="../events.html">← All news &amp; recognition</a> · {fdate(p["date"])}</p><h1 style="font-size:clamp(30px,4.4vw,46px)">{E(p["title"])}</h1>
 <img src="../img/events/{p["slug"]}.webp" alt="" style="border-radius:var(--r);width:100%;aspect-ratio:4/3;object-fit:cover;margin:22px 0 30px">
 <div class="prose">{clean(p["html"])}</div></div></article>'''
     page(f'events/{p["slug"]}.html', f'{p["title"]} | Global Communications', excerpt(p["html"], 155), body, "events.html")
@@ -227,17 +223,10 @@ loc = phero("Our stores", f"Nine full-service AT&amp;T stores across greater Hou
 page("locations.html", "Store locations | Global Communications", "Find a Global Communications AT&T store in Houston, Katy, Bellaire or Pasadena.", loc, "locations.html")
 
 # ---------- contact ----------
-page("contact-us.html", "Contact us | Global Communications", "Contact Global Communications for AT&T Fiber, wireless and business service.",
-     phero("Contact us", "Book a free consultation. Tell us about your goals and we'll show you how AT&amp;T services can keep your home or business connected.") + contact_form(heading="Send us a message"), "contact-us.html")
-
-# ---------- appointment ----------
-appt = phero("Book a free in-home visit", "Fiber may now be available in your neighborhood.") + f'''
-<section class="band"><div class="wrap prose"><p style="font-size:18px">One of our managers will stop by to understand your needs, check which services are available at your address, explain your best fiber internet and wireless options, and help you access any current deals. There's no pressure and no obligation, just a friendly visit to make sure you get the right setup for your home.</p></div></section>
-{contact_form("appointment", "Request your visit", "Tell us where and when works best, and we'll confirm a time with you.")}'''
-page("schedule-appointment.html", "Book an in-home appointment | Global Communications", "Book a free, no-obligation in-home AT&T Fiber consultation with Global Communications.", appt)
+page("contact-us.html", "Contact us | Global Communications", "Contact Global Communications about careers or our Houston AT&T stores.",
+     phero("Contact us", "We'd love to hear from you, whether you're interested in joining the team or have a question about one of our stores.") + contact_form(heading="Send us a message"), "contact-us.html")
 
 # ---------- careers ----------
-from careers import JOBS, LADDER, STEPS, FAQ
 def job_btn(url, label="Apply now", k=""):
     return f'<a class="btn apply" data-role="{k}" href="{url}">{label}</a>' if url else '<span class="btn" style="background:#c9d3d9;color:var(--deep);cursor:default">Opening soon</span>'
 jobs_html = "".join(f'''<article class="card job" id="{k}"><div class="body"><span class="tag">{abbr} · Full time</span><h3>{t}</h3><p>{blurb}</p>

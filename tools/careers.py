@@ -46,3 +46,12 @@ FAQ = [
     ("Which store will I work at?", "We have nine stores across Houston, Katy, Bellaire and Pasadena. You tell us your preferred store when you apply."),
     ("Do I apply on Indeed or here?", "Either way, every applicant completes our application on Gusto. Applying here takes you straight there."),
 ]
+
+PERKS = [
+    ("Uncapped commission", "Hourly pay plus monthly commission, with no limit on what you can earn."),
+    ("Health benefits", "Health and wellness benefits, starting after 60 days."),
+    ("401(k)", "Save for the future with a company 401(k) plan."),
+    ("Paid time off", "40 hours of paid time off a year, available after your first 90 days."),
+    ("50% off AT&T wireless", "Half off your own AT&T wireless service."),
+    ("Full-time, steady hours", "Full-time roles at stores open Monday to Saturday 10am–8pm, with Sunday hours that vary by store."),
+]
