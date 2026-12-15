@@ -1,5 +1,5 @@
 import json, os, re, html, shutil, urllib.parse
-from data import STORES, TEAM, SERVICES, VALUES, REVIEWS, DROP_POSTS
+from data import STORES, SERVICES, VALUES, REVIEWS, DROP_POSTS
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(SRC), "public")
@@ -11,7 +11,7 @@ LI = "https://www.linkedin.com/company/global-communications-texas"
 JOB = "https://jobs.gusto.com/postings/global-communications-llc-retail-sales-consultant-2200543f-e471-4b0a-8c35-c92660a2bf27"
 
 NAV = [("index.html", "Home"), ("about-us.html", "About"), ("services.html", "Services"),
-       ("locations.html", "Stores"), ("meet-the-team.html", "Our team"), ("events.html", "News & events"),
+       ("locations.html", "Stores"), ("events.html", "News & events"),
        ("apply-now.html", "Careers"), ("contact-us.html", "Contact")]
 
 def maps(addr):
@@ -49,7 +49,7 @@ def page(path, title, desc, body, active=None):
 <div><h4>Our stores</h4><ul>{stores_f}</ul></div>
 <div><h4>Visit</h4><ul><li>Mon–Sat 10am–8pm</li><li>Sunday hours vary by store, <a href="{r}locations.html">see each store</a></li>
 <li style="margin-top:10px"><strong style="color:#fff">Corporate office</strong></li><li>800 Wilcrest Dr, Suite 206<br>Houston, TX 77042</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="{r}about-us.html">About us</a></li><li><a href="{r}meet-the-team.html">Our team</a></li><li><a href="{r}events.html">News &amp; events</a></li><li><a href="{r}apply-now.html">Careers</a></li><li><a href="{FB}">Facebook</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="{r}about-us.html">About us</a></li><li><a href="{r}events.html">News &amp; events</a></li><li><a href="{r}apply-now.html">Careers</a></li><li><a href="{FB}">Facebook</a></li><li><a href="{LI}">LinkedIn</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2026 Global Communications LLC. AT&amp;T Authorized Retailer. AT&amp;T and FirstNet are trademarks of AT&amp;T Intellectual Property.</span><a href="{r}legal-notice.html">Legal notice &amp; privacy</a></div>
 </div></footer>
@@ -198,13 +198,6 @@ about = phero("Our story", "Building a strong AT&amp;T partnership in South Texa
 {contact_form()}'''
 page("about-us.html", "About us | Global Communications", "Founded in 2024, Global Communications is one of AT&T's top-performing Authorized Retailers in South Texas.", about, "about-us.html")
 
-# ---------- team ----------
-team = phero("Meet the team", "The leaders behind our stores. Stop by and say hello.") + f'''
-<style>.tm .card{{border-top:4px solid var(--blue)}}.tm .role{{color:var(--blue-d);font-weight:700;font-size:14px}}</style>
-<section class="band"><div class="wrap"><div class="grid tm">{"".join(f'<article class="card"><div class="body"><span class="role">{E(role)}</span><h3>{E(n)}</h3><p>{E(bio)}</p></div></article>' for k, n, role, bio in TEAM)}</div></div></section>
-{contact_form()}'''
-page("meet-the-team.html", "Meet the team | Global Communications", "Meet the store managers and leadership team at Global Communications.", team, "meet-the-team.html")
-
 # ---------- services ----------
 svc = phero("Our services", "Innovation, reliability and premier customer service. From AT&amp;T Wireless to super fast fiber, your journey to seamless connectivity starts here.") + "".join(f'''
 <section class="band{' cream' if i % 2 else ''}" id="{k}"><div class="wrap" style="display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center">
@@ -249,7 +242,7 @@ car = f'''<section class="phero"><div class="wrap"><h1>Join our team</h1><p clas
 <p><a class="btn" href="{JOB}">Apply now</a></p></div>
 <div><div class="card" style="background:var(--cream)"><div class="body"><h3>Why our team loves it here</h3>
 <p>Hourly pay plus monthly commissions, with no cap on earnings.</p><p>Health and wellness benefits, 401(k), paid time off and 50% off AT&amp;T wireless service.</p><p>Personal and professional development you won't find anywhere else, with leaders who coach and promote from within.</p>
-<blockquote style="margin:14px 0 0;font-style:italic;color:var(--ink)">“Leaders here are accessible, and there's a culture of coaching and accountability that really helps you grow, not just as a salesperson, but as a leader.”<br><span class="meta" style="font-style:normal">Lupe G., Store Manager, Pasadena</span></blockquote>
+
 </div></div></div></div></section>'''
 page("apply-now.html", "Careers | Global Communications", "Join Global Communications. We're hiring bilingual Retail Sales Consultants across Houston.", car, "apply-now.html")
 
