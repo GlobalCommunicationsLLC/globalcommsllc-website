@@ -60,6 +60,10 @@ for(const f of document.querySelectorAll('form.f')){{f.addEventListener('submit'
 let ok=false;try{{const r=await fetch('/api/'+f.dataset.kind,{{method:'POST',body:new FormData(f)}});ok=r.ok}}catch(x){{}}
 out.innerHTML=ok?'<div class="ok">Thanks! Your request was sent. A member of our team will reach out soon.</div>':'<div class="ok" style="background:#fff4e0;color:#6b4300">We couldn\\'t send this from here. Please email {EMAIL} or call your nearest store.</div>';
 if(ok)f.reset();}})}}
+const pk=document.querySelectorAll('.pick'),pd=document.getElementById('picked');
+for(const p of pk){{p.addEventListener('click',()=>{{for(const q of pk)q.setAttribute('aria-pressed',q===p);const n=p.dataset.store;
+pd.innerHTML='<b></b> · <span></span><br>Great choice. When the application asks for your preferred location, choose <b></b>.';const bs=pd.querySelectorAll('b');bs[0].textContent=n;bs[1].textContent=n;pd.querySelector('span').textContent=p.dataset.addr;
+for(const a of document.querySelectorAll('.apply'))a.textContent='Apply at '+n;}})}}
 for(const s of document.querySelectorAll('.slider')){{const t=s.querySelector('.track');
 s.querySelector('.prev').addEventListener('click',()=>t.scrollBy({{left:-t.clientWidth*.9,behavior:'smooth'}}));
 s.querySelector('.next').addEventListener('click',()=>t.scrollBy({{left:t.clientWidth*.9,behavior:'smooth'}}));}}
@@ -234,10 +238,10 @@ page("schedule-appointment.html", "Book an in-home appointment | Global Communic
 
 # ---------- careers ----------
 from careers import JOBS, LADDER, STEPS, FAQ
-def job_btn(url, label="Apply now"):
-    return f'<a class="btn" href="{url}">{label}</a>' if url else '<span class="btn" style="background:#c9d3d9;color:var(--deep);cursor:default">Opening soon</span>'
-jobs_html = "".join(f'''<article class="card job" id="{k}"><div class="body"><span class="tag">{abbr} · Full time · All 9 stores</span><h3>{t}</h3><p>{blurb}</p>
-<ul>{"".join(f"<li>{x}</li>" for x in duties)}</ul><div style="margin-top:auto;padding-top:14px">{job_btn(url)}</div></div></article>''' for k, t, abbr, url, blurb, duties in JOBS)
+def job_btn(url, label="Apply now", k=""):
+    return f'<a class="btn apply" data-role="{k}" href="{url}">{label}</a>' if url else '<span class="btn" style="background:#c9d3d9;color:var(--deep);cursor:default">Opening soon</span>'
+jobs_html = "".join(f'''<article class="card job" id="{k}"><div class="body"><span class="tag">{abbr} · Full time</span><h3>{t}</h3><p>{blurb}</p>
+<ul>{"".join(f"<li>{x}</li>" for x in duties)}</ul><div style="margin-top:auto;padding-top:14px">{job_btn(url, "Apply now", k)}</div></div></article>''' for k, t, abbr, url, blurb, duties in JOBS)
 ladder_html = "".join(f'<li><i>{ab}</i><b>{t}</b><span>{d}</span></li>' for ab, t, d in LADDER)
 steps_html = "".join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
 faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
@@ -255,20 +259,24 @@ car = f'''<style>
 .dark .perks p{{color:#c7d6de}}
 .steps{{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}}
 .steps li{{counter-increment:s;padding-left:46px;position:relative}}.steps li::before{{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--blue-d)}}
+.picker{{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));margin-top:24px}}
+.pick{{font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}}
+.pick span{{font-size:13px;color:var(--mut)}}.pick:hover{{border-color:var(--blue)}}.pick[aria-pressed=true]{{border-color:var(--blue);background:var(--blue);color:#fff}}.pick[aria-pressed=true] span{{color:#e3f6fc}}
+.picked{{margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--cream);font-size:15px}}
 details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weight:700;cursor:pointer;font-size:17px}}details p{{margin:10px 0 0;color:var(--mut)}}
 </style>
 <section class="phero"><div class="wrap"><h1>Build a career, not just a job</h1>
-<p class="lead">We're AT&amp;T's 2026 Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new managers, and we'd rather promote our own people than hire from outside.</p>
+<p class="lead">We're AT&amp;T's 2026 Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new leaders. We grow our own people into those roles and welcome experienced newcomers too, so wherever you're starting from, there's room to move up.</p>
 <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#openings">See open roles</a><a class="btn ghost" href="#path">How you grow here</a></p>
 <p class="meta" style="color:#9fb3bd;margin-top:16px">Se habla español. Todas las posiciones requieren inglés y español.</p></div></section>
 
 <section class="band cream" id="path"><div class="wrap">
 <h2>Advancement opportunities</h2><p class="lead">Your growth doesn't depend on who you know. You know what the next step is, what it takes to get there, and who's coaching you along the way.</p>
 <ol class="ladder">{ladder_html}</ol>
-<p class="corp"><b>Corporate careers, too.</b> Beyond the stores, our corporate office has roles in sales operations, training, recruiting and administration, and we look to our own people first when they open.</p>
+<p class="corp"><b>Corporate careers, too.</b> Beyond the stores, our corporate office has roles in sales operations, training, recruiting and administration, and current team members are always encouraged to apply.</p>
 <div class="perks">
 <div><h3>Coaching from day one</h3><p>Your store manager and district leadership work with you on the sales floor, not just in a training room.</p></div>
-<div><h3>Promotion from within</h3><p>As we open new locations, leadership roles go to people who already know our stores, our customers and our way of doing things.</p></div>
+<div><h3>Room to grow</h3><p>Leadership roles open up as we add locations. We develop our own team members for them and also welcome experienced leaders who are new to us.</p></div>
 <div><h3>Learn the business</h3><p>Move from selling to coaching to running a store, with goals and results you can see every month.</p></div>
 </div></div></section>
 
@@ -284,7 +292,9 @@ details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weigh
 </div></div></section>
 
 <section class="band" id="openings"><div class="wrap">
-<h2>Open roles</h2><p class="lead">Every role is open at all nine stores in Houston, Katy, Bellaire and Pasadena. Choose your preferred store when you apply.</p>
+<h2>Pick your store, then your role</h2><p class="lead">We have nine stores across Houston, Katy, Bellaire and Pasadena. Tap the one you'd like to work at.</p>
+<div class="picker" role="group" aria-label="Choose a store">{"".join(f'<button type="button" class="pick" data-store="{s[0]}" data-addr="{s[1]}, {s[2]}" aria-pressed="false"><b>{s[0]}</b><span>{s[2].split(",")[0]}</span></button>' for s in STORES)}</div>
+<div class="picked" id="picked" aria-live="polite">Tap a store above to see it here.</div>
 <div class="grid" style="margin-top:28px">{jobs_html}</div></div></section>
 
 <section class="band cream"><div class="wrap">
