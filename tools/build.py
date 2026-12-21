@@ -55,7 +55,7 @@ def page(path, title, desc, body, active=None):
     stores_f = "".join(f'<li><a href="{r}locations.html#{s[0].lower().replace(" ", "-")}">{s[0]}</a></li>' for s in STORES)
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title.replace("| Global Communications", "| Global Communications, AT&T Authorized Retailer") if "Authorized" not in title else title)}</title>
+<title>{E(title)}</title>
 <meta name="claude:search" content="Website for Global Communications, an AT&amp;T Authorized Retailer with nine stores around Houston. Visitors browse fiber, wireless and small business services, find store addresses and hours, meet the team, read community event news, apply for jobs and send a message. Clean white and AT&amp;T-blue business site with store photos.">
 <meta name="description" content="{E(desc)}">
 <link rel="icon" href="{r}img/logo_png.png">
@@ -65,7 +65,7 @@ def page(path, title, desc, body, active=None):
 </head><body>
 <div class="top">Now hiring bilingual sales consultants and store leaders.<a href="{r}apply-now.html#openings">See open roles</a></div>
 <header class="site"><div class="wrap">
-<a class="logo" href="{r}index.html" aria-label="Global Communications, AT&amp;T Authorized Retailer, home"><img src="{r}img/logo.webp" alt="Global Communications" width="150" height="52"><span class="logo-tag">AT&amp;T Authorized Retailer</span></a>
+<a class="logo" href="{r}index.html" aria-label="Global Communications home"><img src="{r}img/logo.webp" alt="Global Communications" width="150" height="52"></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="mb">☰</button>
 <nav class="main" id="nav">{nav}</nav>
 <a class="btn" href="{r}apply-now.html#openings">Apply now</a>
@@ -101,7 +101,6 @@ s.querySelector('.prev').addEventListener('click',()=>t.scrollBy({{left:-t.clien
 s.querySelector('.next').addEventListener('click',()=>t.scrollBy({{left:t.clientWidth*.9,behavior:'smooth'}}));}}
 }}</script>
 </body></html>'''
-    doc = brand(doc)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(doc)
@@ -183,12 +182,13 @@ home = f'''
 </style>
 <section class="hero"><div class="txt">
 <span class="chip">Now hiring · Se habla español</span>
-<h1 style="margin-top:16px">Grow your career with Houston's 2026 AT&amp;T Authorized Retailer of the Year</h1>
+<h1 style="margin-top:16px">Grow your career with Houston's Premier AT&amp;T Authorized Retailer</h1>
+<p class="award-line"><b>Named AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market.</b></p>
 <p>Nine AT&amp;T stores, a team that treats you like family, and a clear path from your first sale to running a store.</p>
 <div class="acts"><a class="btn" href="apply-now.html#openings">See open roles</a><a class="btn ghost" href="apply-now.html#path">How you grow here</a></div>
 </div><img src="img/hero.webp" alt="Global Communications AT&amp;T store on N Shepherd Dr in the Heights" width="1600" height="1200"></section>
 <section class="award"><div class="wrap">
-<div class="big">Named AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market</div>
+<div class="big">Houston's Premier AT&amp;T Authorized Retailer<span style="display:block;font-size:.6em;font-weight:600;margin-top:6px">2026 Authorized Retailer of the Year, Houston market</span></div>
 <div><b>9</b><span>stores across greater Houston</span></div>
 <div><b>50+</b><span>years of combined AT&amp;T leadership experience</span></div>
 <div><b>{AVG:.1f}★</b><span>average Google rating from {TOTAL_REVIEWS:,} reviews</span></div>
@@ -215,7 +215,7 @@ home = f'''
 <p class="meta">Shopping for AT&amp;T service? Visit any of our stores, open Mon–Sat 10am–8pm. <a href="services.html">See what we offer</a>.</p>
 </div></section>
 {contact_form()}'''
-page("index.html", "Global Communications | Careers at Houston's 2026 AT&T Authorized Retailer of the Year",
+page("index.html", "Global Communications | Careers at Houston's Premier AT&T Authorized Retailer",
      "Global Communications, AT&T's 2026 Authorized Retailer of the Year in the Houston market, is hiring bilingual sales consultants and store leaders across 9 Houston-area stores.", home, "index.html")
 
 # ---------- about ----------
