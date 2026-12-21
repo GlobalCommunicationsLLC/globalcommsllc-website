@@ -178,6 +178,7 @@ home = f'''
 .rev blockquote{{margin:10px 0 14px;font-size:16px}}.rev figcaption{{font-weight:700}}.stars{{color:#ffc642;letter-spacing:2px}}
 .sl-btns{{display:flex;gap:10px;margin-top:18px}}.sl-btns button{{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer}}
 .head-row{{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:28px}}.head-row h2{{margin:0}}
+.vid{{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(6,39,58,.18)}}.vid iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
 .storechips{{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}}.storechips a{{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}}.storechips a:hover{{border-color:var(--blue);color:var(--blue-d)}}
 </style>
 <section class="hero"><div class="txt">
@@ -185,13 +186,18 @@ home = f'''
 <h1 style="margin-top:16px">Grow your career with Houston's Premier AT&amp;T Authorized Retailer</h1>
 <p class="award-line"><b>Named AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market.</b></p>
 <p>Nine AT&amp;T stores, a team that treats you like family, and a clear path from your first sale to running a store.</p>
-<div class="acts"><a class="btn" href="apply-now.html#openings">See open roles</a><a class="btn ghost" href="apply-now.html#path">How you grow here</a></div>
+<div class="acts"><a class="btn" href="apply-now.html#openings">See open roles</a><a class="btn ghost" href="#video">Watch the 60-second video</a></div>
 </div><img src="img/hero.webp" alt="Global Communications AT&amp;T store on N Shepherd Dr in the Heights" width="1600" height="1200"></section>
 <section class="award"><div class="wrap">
 <div class="big">Houston's Premier AT&amp;T Authorized Retailer<span style="display:block;font-size:.6em;font-weight:600;margin-top:6px">2026 Authorized Retailer of the Year, Houston market</span></div>
 <div><b>9</b><span>stores across greater Houston</span></div>
 <div><b>50+</b><span>years of combined AT&amp;T leadership experience</span></div>
 <div><b>{AVG:.1f}★</b><span>average Google rating from {TOTAL_REVIEWS:,} reviews</span></div>
+</div></section>
+<section class="band" id="video"><div class="wrap" style="max-width:980px">
+<div class="head-row"><div><h2>Work here in 60 seconds</h2><p class="lead" style="margin:0">A quick look at our stores, what you can earn, our benefits and how you move up.</p></div><a class="btn ghost" style="color:var(--blue-d)" href="apply-now.html#video">Watch the full video</a></div>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/CSL4S4UaN4g?rel=0" title="Work at Global Communications, AT&amp;T Authorized Retailer, in 60 seconds" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="meta" style="margin-top:12px">Pay figures in the video are estimates from our 2027 pay plans and are not a guarantee of pay.</p>
 </div></section>
 <section class="band cream"><div class="wrap">
 <div class="head-row"><div><h2>Your path to the top</h2><p class="lead" style="margin:0">Start on the sales floor and move up into leadership as we open new stores.</p></div><a class="btn ghost" style="color:var(--blue-d)" href="apply-now.html#path">Learn more</a></div>
@@ -286,12 +292,19 @@ car = f'''<style>
 .pick{{font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}}
 .pick span{{font-size:13px;color:var(--mut)}}.pick:hover{{border-color:var(--blue)}}.pick[aria-pressed=true]{{border-color:var(--blue);background:var(--blue);color:#fff}}.pick[aria-pressed=true] span{{color:#e3f6fc}}
 .picked{{margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--cream);font-size:15px}}
+.vid{{position:relative;margin-top:26px;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(6,39,58,.18)}}.vid iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
 details{{border-bottom:1px solid var(--line);padding:16px 0}}summary{{font-weight:700;cursor:pointer;font-size:17px}}details p{{margin:10px 0 0;color:var(--mut)}}
 </style>
 <section class="phero"><div class="wrap"><h1>Build a career, not just a job</h1>
 <p class="lead">We're AT&amp;T's 2026 Authorized Retailer of the Year in the Houston market, and we open new stores every year. Every new store needs new leaders. We grow our own people into those roles and welcome experienced newcomers too, so wherever you're starting from, there's room to move up.</p>
-<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#openings">See open roles</a><a class="btn ghost" href="#path">How you grow here</a></p>
+<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#openings">See open roles</a><a class="btn ghost" href="#video">Watch a day in our stores</a><a class="btn ghost" href="#path">How you grow here</a></p>
 <p class="meta" style="color:#9fb3bd;margin-top:16px">Se habla español. Todas las posiciones requieren inglés y español.</p></div></section>
+
+<section class="band" id="video"><div class="wrap" style="max-width:980px">
+<h2>A day at Global Communications</h2><p class="lead">See what a day in our stores looks like, what each role earns, our benefits, and how you can move up. About 5 minutes.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/dN_wixFmKTM?rel=0" title="A day at Global Communications, AT&amp;T Authorized Retailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="meta" style="margin-top:12px">Pay figures in the video are estimates from our 2027 pay plans and are not a guarantee of pay.</p>
+</div></section>
 
 <section class="band cream" id="path"><div class="wrap">
 <h2>Advancement opportunities</h2><p class="lead">Your growth doesn't depend on who you know. You know what the next step is, what it takes to get there, and who's coaching you along the way.</p>
